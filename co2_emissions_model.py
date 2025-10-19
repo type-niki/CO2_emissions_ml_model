@@ -24,6 +24,12 @@ from sklearn.inspection import permutation_importance
 import os
 import warnings
 warnings.filterwarnings('ignore')
+import sys
+import io
+
+# Fix Windows encoding issues
+sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding='utf-8')
+sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding='utf-8')
 
 try:
     from ai_recommendations import AIRecommendationEngine
@@ -61,6 +67,7 @@ class CO2EmissionsPredictor:
                 print("✓ AI Recommendations Engine initialized")
             except Exception as e:
                 print(f"⚠ Could not initialize AI engine: {str(e)}")
+                print("Continuing without AI recommendations...")
                 self.enable_ai = False
 
     def load_and_explore_data(self):
@@ -679,7 +686,7 @@ def main():
 
     # Initialize predictor
     # USAGE: Replace 'your_dataset.csv' with your actual dataset path
-    data_path = 'co2_emissions.csv'  # Update this with your dataset path
+    data_path = 'co2_emissions_model.csv'  # Update this with your dataset path
 
     predictor = CO2EmissionsPredictor(data_path)
 
